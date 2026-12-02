@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <title>Phrase AI Helper 设置</title>
+    <style>
+      body { max-width: 520px; margin: 32px auto; padding: 0 16px; color: #111827; background: #fff;
+        font: 14px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; }
+      h1 { font-size: 18px; }
+      label { display: block; margin-top: 14px; font-weight: 600; }
+      input { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 7px 9px; border: 1px solid #9ca3af; border-radius: 6px; font: inherit; }
+      .hint { margin: 4px 0 0; color: #4b5563; font-size: 12px; }
+      .actions { display: flex; gap: 8px; margin-top: 18px; }
+      button { padding: 7px 14px; border: 0; border-radius: 6px; background: #1f2937; color: #fff; font: inherit; cursor: pointer; }
+      button:focus-visible { outline: 2px solid #1a73e8; outline-offset: 1px; }
+      #status { margin-top: 14px; white-space: pre-wrap; word-break: break-word; }
+    </style>
+  </head>
+  <body>
+    <h1>Phrase AI Helper 设置</h1>
+    <p id="version" class="hint"></p>
+    <label for="baseUrl">接口地址（baseURL）</label>
+    <input id="baseUrl" type="url" placeholder="https://..." />
+    <p class="hint">公司 LLM Proxy 的地址，已预填的话不用改。</p>
+    <label for="apiKey">API key</label>
+    <input id="apiKey" type="password" autocomplete="off" />
+    <p class="hint">请填自己的 key，不要使用或转发别人的 key。只保存在这台电脑的浏览器里。</p>
+    <div class="actions">
+      <button id="save">保存并测试</button>
+    </div>
+    <div id="status" role="status"></div>
+    <script src="config.js"></script>
+    <script src="prompts.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

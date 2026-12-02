@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Phrase AI Helper",
+  "version": "0.5.0",
+  "description": "在 Phrase 编辑器中选中译文后，一键调用提示词润色。",
+  "permissions": ["storage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://editor.memsource.com/*"],
+      "js": ["prompts.js", "content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
